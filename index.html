@@ -3,51 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>הזמנת קייטרינג | Shir's Boutique</title>
+<title>תפריט מגשי אירוח | Shir's Boutique</title>
 <style>
+  @font-face{font-family:'Heebo';font-weight:800;src:url('files/heebo.ttf') format('truetype')}
+  @font-face{font-family:'Heebo';font-weight:400;src:url('files/heebo-regular.ttf') format('truetype')}
   :root {
     --pink:    #FFD6E0;
     --pink-d:  #F0A8C0;
     --gold:    #D4AF37;
-    --gold-d:  #9a7208;
+    --gold-d:  #8a6d1a;
+    --brown:   #5a3418;
     --dark:    #1a1a1a;
     --white:   #ffffff;
     --green:   #25D366;
+    --desc:    #9a7a6a;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #fdf5f8;
+    font-family: 'Heebo', Arial, sans-serif;
+    background: #f6ecef;
     color: #2a1a20;
     min-height: 100vh;
-    padding-bottom: 120px;
+    padding-bottom: 130px;
   }
+
+  .sheet { max-width: 480px; margin: 0 auto; background: #FFFBFC; border: 1px solid var(--pink); overflow: hidden; }
 
   /* ── HEADER ── */
   header {
-    background: linear-gradient(135deg, #1a0d10, #2d1520);
+    background: var(--pink) url('files/hero.jpg') center/cover no-repeat;
     color: white;
     text-align: center;
-    padding: 28px 20px 20px;
-    border-bottom: 3px solid var(--gold);
+    padding: 22px 18px 20px;
   }
-  header .brand { font-size: 11px; letter-spacing: 4px; color: var(--gold); margin-bottom: 6px; }
-  header h1 { font-size: 22px; font-weight: 700; color: white; }
-  header .sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  header .badge-wrap {
+    display:inline-flex; flex-direction:column; align-items:center; gap:10px;
+    padding:14px 22px; border-radius:16px;
+    background: rgba(255,255,255,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  header .badge-wrap img.logo { width:140px; height:auto; display:block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+  header .badge-wrap img.kosher { width:90px; height:auto; display:block; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+  header h1 {
+    font-family:'Heebo',Arial,sans-serif; font-weight:800; font-size:38px; line-height:1.25; color:#fff;
+    -webkit-text-stroke: 3px var(--brown); paint-order: stroke fill;
+    text-shadow: 0 10px 24px rgba(0,0,0,.65);
+    margin-top: 14px;
+  }
+  header .sub { font-size: 13px; color: #fff; text-shadow:0 2px 6px rgba(0,0,0,.5); margin-top: 6px; font-weight:400; }
+
+  .info-strip {
+    padding:10px 18px; background:#fff; border-bottom:1px solid #f1e3e8;
+    font-size:12px; color:#555; display:flex; justify-content:space-between; align-items:center;
+  }
+  .info-strip .loc { color: var(--gold-d); font-weight: 700; }
 
   /* ── CUSTOMER INFO ── */
   .info-box {
-    background: white;
+    background: rgba(255,255,255,.9);
     margin: 16px 12px;
     border-radius: 14px;
     padding: 18px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
     border: 1.5px solid var(--pink);
   }
   .info-box h2 {
-    font-size: 14px; color: var(--gold-d); letter-spacing: 1px;
-    margin-bottom: 14px; border-bottom: 1px solid var(--pink); padding-bottom: 8px;
+    font-family:'Heebo',Arial,sans-serif; font-weight:800;
+    font-size: 20px; color:#000; border-right:5px solid var(--gold); padding-right:10px;
+    margin-bottom: 14px;
   }
   .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .field-grid.one { grid-template-columns: 1fr; }
@@ -63,22 +85,22 @@
   .field textarea { resize: vertical; min-height: 60px; }
 
   /* ── CATEGORY ── */
-  .category {
-    margin: 16px 12px 0;
-  }
+  .category { margin: 16px 12px 0; }
   .cat-header {
     display: flex; align-items: center; justify-content: space-between;
     background: linear-gradient(135deg, #1a0d10, #2d1520);
     color: var(--gold);
     padding: 12px 16px;
     border-radius: 12px 12px 0 0;
-    font-size: 15px; font-weight: 700; letter-spacing: 2px;
+    font-family:'Heebo',Arial,sans-serif; font-weight:800;
+    font-size: 17px; letter-spacing: .5px;
     cursor: pointer; user-select: none;
   }
+  .cat-header .note { font-size:11px; color:rgba(255,255,255,.55); font-weight:400; margin-top:2px; }
   .cat-header .arrow { transition: transform .25s; font-size: 12px; }
   .cat-header.open .arrow { transform: rotate(180deg); }
   .cat-body {
-    background: white;
+    background: rgba(255,255,255,.95);
     border: 1.5px solid var(--pink);
     border-top: none;
     border-radius: 0 0 12px 12px;
@@ -86,29 +108,25 @@
   }
 
   /* ── ITEM ROW ── */
-  .item {
-    padding: 12px 16px;
-    border-bottom: 1px solid #fce8f0;
-    transition: background .15s;
-  }
+  .item { padding: 12px 16px; border-bottom: 1px solid #fce8f0; transition: background .15s; }
   .item:last-child { border-bottom: none; }
   .item.selected { background: #fff5f8; }
   .item-top { display: flex; align-items: flex-start; gap: 10px; }
-  .item-info { flex: 1; }
+  .item-img { width:56px; height:56px; border-radius:10px; object-fit:cover; flex-shrink:0; display:block; }
+  .item-img.ph { background: var(--pink); }
+  .item-info { flex: 1; min-width:0; }
   .item-name { font-size: 14px; font-weight: 700; color: #2a1a20; }
-  .item-desc { font-size: 11px; color: #999; margin-top: 2px; line-height: 1.5; }
+  .item-desc { font-size: 11px; color: var(--desc); margin-top: 2px; line-height: 1.5; }
   .item-note-field { font-size: 11px; color: #777; margin-top: 2px; font-style: italic; }
   .item-price { font-size: 13px; font-weight: 700; color: var(--gold-d); white-space: nowrap; }
 
-  /* qty */
   .qty-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .qty-btn {
     width: 28px; height: 28px; border-radius: 50%;
     border: 2px solid var(--pink-d); background: white;
     color: #2a1a20; font-size: 16px; font-weight: 700;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: background .15s;
-    flex-shrink: 0;
+    transition: background .15s; flex-shrink: 0;
   }
   .qty-btn:hover { background: var(--pink); }
   .qty-num { font-size: 16px; font-weight: 700; min-width: 24px; text-align: center; }
@@ -120,27 +138,25 @@
   }
   .choice-input:focus { border-color: var(--pink-d); }
 
+  /* ── NOTICE ── */
+  .notice {
+    margin: 18px 12px 0; padding: 18px; background: var(--pink);
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); border-radius: 12px;
+  }
+  .notice ul { margin:0; padding:0 22px 0 0; list-style:disc; font-family:'Heebo',Arial,sans-serif; font-weight:800; font-size:14px; color:#000; line-height:1.7; }
+
   /* ── STICKY TOTAL ── */
   .sticky-total {
     position: fixed; bottom: 0; left: 0; right: 0;
-    background: white;
-    border-top: 2px solid var(--pink);
-    padding: 10px 16px 14px;
-    z-index: 100;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    max-width: 480px; margin: 0 auto;
+    background: white; border-top: 2px solid var(--pink);
+    padding: 10px 16px 14px; z-index: 100; box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   }
-  .total-row {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; color: #888; margin-bottom: 2px;
-  }
+  .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #888; margin-bottom: 2px; }
   .total-row.main { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
   .total-row.discount { color: var(--gold-d); font-weight: 600; }
   .total-row.final { font-size: 17px; font-weight: 900; color: #1a0d10; }
-  .discount-toggle {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 12px; color: var(--gold-d); font-weight: 600;
-    margin-bottom: 6px; cursor: pointer;
-  }
+  .discount-toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gold-d); font-weight: 600; margin-bottom: 6px; cursor: pointer; }
   .discount-toggle input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
 
   .send-btn {
@@ -153,22 +169,28 @@
   .send-btn:hover { background: #1ebe5d; }
   .send-btn:disabled { background: #ccc; cursor: not-allowed; }
 
-  /* ── EMPTY STATE ── */
-  .empty-msg { text-align: center; color: #ccc; font-size: 12px; padding: 6px 0; }
+  .footer-pad { height: 10px; }
 
-  /* responsive */
-  @media (max-width: 400px) {
-    .field-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 400px) { .field-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
+<div class="sheet">
+
 <header>
-  <div class="brand">SHIR'S BOUTIQUE · קייטרינג חלבי ומגשי אירוח</div>
-  <h1>טופס הזמנת קייטרינג</h1>
-  <div class="sub">בחרו מהתפריט ושלחו — נחזור אליכם עם אישור ותשלום</div>
+  <div class="badge-wrap">
+    <img class="logo" src="files/logo-transparent.png" onerror="this.style.display='none'">
+    <img class="kosher" src="files/kosher.png" onerror="this.style.display='none'">
+  </div>
+  <h1>תפריט מגשי אירוח</h1>
+  <div class="sub">בחרו מהתפריט, הוסיפו לעגלה ושלחו הזמנה בוואטסאפ</div>
 </header>
+
+<div class="info-strip">
+  <span>כשר למהדרין · חלבי</span>
+  <span class="loc">מפעל מושב מזור</span>
+</div>
 
 <!-- פרטי לקוח -->
 <div class="info-box">
@@ -202,6 +224,18 @@
 <!-- תפריט -->
 <div id="menu-container"></div>
 
+<div class="notice">
+  <ul>
+    <li>מינימום הזמנה למשלוח: 1,800 ₪</li>
+    <li>עלות המשלוח תצורף לחשבון לפי מרחק</li>
+    <li>ניתן לייצר קינוחים לפי בידול והתאמה אישית למקום שלכם</li>
+  </ul>
+</div>
+
+<div class="footer-pad"></div>
+
+</div>
+
 <!-- sticky total -->
 <div class="sticky-total">
   <div class="total-row main">
@@ -232,55 +266,55 @@
 <script>
 // ── נתוני תפריט ─────────────────────────────────────
 const MENU = [
-  { cat: "מאפים 🥐", items: [
-    { id:"m1",  name:"קרואסון סלמון כבוש",      desc:"קרואסון חמאה | גבינת שמנת/פסטו | סלמון בכבישה ביתית | רוקט | מלפפון · 15 יח' במגש 25×35",  price:239, note:"*גבינת שמנת לנוהגים בהיתר" },
-    { id:"m2",  name:"קרואסון פסטו בולגרית",     desc:"קרואסון חמאה | פסטו | גבינה בולגרית מעודנת | חסה לאליק · 15 יח' במגש 25×35",              price:209 },
+  { cat: "מאפים", items: [
+    { id:"m1",  name:"קרואסון סלמון כבוש",      desc:"קרואסון חמאה | גבינת שמנת/פסטו | סלמון בכבישה ביתית | רוקט | מלפפון · 15 יח' במגש 25×35",  price:239, note:"*גבינת שמנת לנוהגים בהיתר", img:"m1.jpg" },
+    { id:"m2",  name:"קרואסון פסטו בולגרית",     desc:"קרואסון חמאה | פסטו | גבינה בולגרית מעודנת | חסה לאליק · 15 יח' במגש 25×35",              price:209, img:"m2.jpg" },
     { id:"m3",  name:"בורקיטס סביח",              desc:"בורקיטס פריך | טחינה | ביצה קשה | חציל | מלפפון חמוץ | פטרוזיליה · 16 יח' במגש 25×35",    price:179 },
     { id:"m4",  name:"בורקיטס פינוקים",           desc:"בורקיטס פריך | ממרח עגבניות | ביצה קשה | מלפפון חמוץ · 16 יח' במגש 25×35",                price:179 },
-    { id:"m5",  name:"מגש בורקיטס מעורב",         desc:"סביח + פינוקים · 16 יח' במגש 25×35",                                                        price:179 },
-    { id:"m6",  name:"לחם מחמצת ומטבלים",         desc:"לחם מחמצת פרוס | 4 מטבלים לבחירה · מגש 25×35",                                              price:109, choice:"בחירת מטבלים (שום קונפי/עגבניות/זיתים/פסטו/ריבת בצל/חמאה/טחינה/ריבת תות):" },
+    { id:"m5",  name:"מגש בורקיטס מעורב",         desc:"סביח + פינוקים · 16 יח' במגש 25×35",                                                        price:179, img:"m5.jpg" },
+    { id:"m6",  name:"לחם מחמצת ומטבלים",         desc:"לחם מחמצת פרוס | 4 מטבלים לבחירה · מגש 25×35",                                              price:109, choice:"בחירת מטבלים (שום קונפי/עגבניות/זיתים/פסטו/ריבת בצל/חמאה/טחינה/ריבת תות):", img:"m6.jpg" },
     { id:"m7",  name:"בורקס גבינה אישי ענק",      desc:"בורק גבינה | קארסט שומשום לבן ושחור",                                                        price:19,  priceNote:"מחיר ליחידה" },
-    { id:"m9",  name:"קובנה חמאה קוטר 16",        desc:"קובנה רכה ועסיסית עבודת יד מפוצצת בחמאה חומה",                                               price:29,  priceNote:"מחיר ליחידה" },
+    { id:"m9",  name:"קובנה חמאה קוטר 16",        desc:"קובנה רכה ועסיסית עבודת יד מפוצצת בחמאה חומה",                                               price:29,  priceNote:"מחיר ליחידה", img:"m9.jpg" },
   ]},
-  { cat: "כריכים ומאפים 🥪", items: [
-    { id:"k1",  name:"פיתה ביס סביח",             desc:"מיני פיתה | טחינה | חציל | ביצה קשה | מלפפון חמוץ | פטרוזיליה · 14 יח'",                    price:149 },
+  { cat: "כריכים ומאפים", items: [
+    { id:"k1",  name:"פיתה ביס סביח",             desc:"מיני פיתה | טחינה | חציל | ביצה קשה | מלפפון חמוץ | פטרוזיליה · 14 יח'",                    price:149, img:"k1.jpg" },
     { id:"k2",  name:"כריך ביס סלט ביצים",         desc:"לחמניית ביס רכה | סלט ביצים | בצל ירוק · 16 יח'",                                            price:189 },
-    { id:"k3",  name:"כריך לחם קסטן",              desc:"20 יח' (חצאים) | אנטיפסטי או פסטו בולגרית — ניתן 2 סוגים למגש",                              price:229, choice:"בחירת סוגים (אנטיפסטי / פסטו בולגרית):" },
-    { id:"k4",  name:"פוקאצ'ות אישיות",            desc:"פוקאצ'ות עננים | פסטו | מוצרלה · 12 יח'",                                                     price:179 },
+    { id:"k3",  name:"כריך לחם קסטן",              desc:"20 יח' (חצאים) | אנטיפסטי או פסטו בולגרית — ניתן 2 סוגים למגש",                              price:229, choice:"בחירת סוגים (אנטיפסטי / פסטו בולגרית):", img:"k3.jpg" },
+    { id:"k4",  name:"פוקאצ'ות אישיות",            desc:"פוקאצ'ות עננים | פסטו | מוצרלה · 12 יח'",                                                     price:179, img:"k4.jpg" },
     { id:"k5",  name:"קישים אישיים (ביס)",          desc:"מיני קישים · 24 יח' | בטטה/פלפלים קלויים/בצלים/פטריות/מיקס ירקות",                           price:199, choice:"בחירת מילוי (עד 2 סוגים):" },
     { id:"k6",  name:"טורטיות",                    desc:"24 יח' | 2 מילויים לבחירה: טונה / בלקני / סביח",                                              price:179, choice:"בחירת מילויים:" },
   ]},
-  { cat: "סלטים וירקות 🥗", items: [
+  { cat: "סלטים וירקות", items: [
     { id:"s1",  name:"סלט עלים",                   desc:"מיקס עלי בייבי | רוקט | חסות | תפוח פריך | אגוזי מלך | ויניגרט הדרים · קערה 2.5 ליטר",       price:179 },
     { id:"s2",  name:"סלט שוק",                    desc:"חסה | פלפלים בצבעים | מלפפון | זיתים שחורים | גבינה בולגרית | שמן זית",                        price:179 },
-    { id:"s3",  name:"סלט קפרזה",                  desc:"עגבניות שרי חצויות | בייבי מוצרלה | בזיליקום | בלסמי מצומצם · מגש 25×35",                      price:179 },
+    { id:"s3",  name:"סלט קפרזה",                  desc:"עגבניות שרי חצויות | בייבי מוצרלה | בזיליקום | בלסמי מצומצם · מגש 25×35",                      price:179, img:"s3.jpg" },
     { id:"s4",  name:"סלט בריאות",                 desc:"בורגול | סלרי | כוסברה | פטרוזיליה | קוביות בטטה | אגוזי מלך | פקאן | חמוציות",                price:169 },
     { id:"s5",  name:"מגש ירקות חתוכים",            desc:"חגיגת ירקות צבעוניים | תירס גמדי | לימונים טריים | טחינה",                                     price:139 },
     { id:"s6",  name:"סלט תאילנדי",                desc:"כרוב לבן | מלפפון ירוק | בצל ירוק | רוטב סויה וחמאת בוטנים",                                   price:149 },
   ]},
-  { cat: "תוספות ✨", items: [
-    { id:"t1",  name:"פלטת גבינות",                desc:"4 סוגי גבינות מיוחדות | אגוזי פקאן | אגוזי מלך | חמוציות",                                    price:249 },
+  { cat: "תוספות", items: [
+    { id:"t1",  name:"פלטת גבינות",                desc:"4 סוגי גבינות מיוחדות | אגוזי פקאן | אגוזי מלך | חמוציות",                                    price:249, img:"t1.jpg" },
     { id:"t2",  name:"סלמון כבוש",                 desc:"דג סלמון בכבישה ביתית | רוקט / שמיר",                                                         price:169 },
-    { id:"t3",  name:"אנטיפסטי",                   desc:"מגוון ירקות קלויים | אורגנו טרי / טימין | מלח ים | שמן זית",                                   price:159 },
-    { id:"t4",  name:"קרפצ'יו סלק",                desc:"סלק מתוק פרוס דק | עלי בייבי | גבינת שמנת | פקאן | בלסמי מצומצם",                              price:129 },
+    { id:"t3",  name:"אנטיפסטי",                   desc:"מגוון ירקות קלויים | אורגנו טרי / טימין | מלח ים | שמן זית",                                   price:159, img:"t3.jpg" },
+    { id:"t4",  name:"קרפצ'יו סלק",                desc:"סלק מתוק פרוס דק | עלי בייבי | גבינת שמנת | פקאן | בלסמי מצומצם",                              price:129, img:"t4.jpg" },
     { id:"t5",  name:"קרפצ'יו חציל",               desc:"חציל קלוי | כוסברה | טחינה | שמן זית",                                                         price:89  },
     { id:"t6",  name:"מתבל בצנצנת 150 גרם",        desc:"ממרח עגבניות/ממרח זיתים/פסטו/ריבת בצל/חמאה מוקצפת/טחינה / שום קונפי 35 ₪",                    price:24,  priceNote:"מחיר ליחידה", choice:"בחירת סוג:" },
   ]},
-  { cat: "פסטות 🍝", items: [
+  { cat: "פסטות", items: [
     { id:"p1",  name:"פסטה אלפרדו שמנת פטריות",   desc:"בתבנית אלומיניום לחימום + מיכל רוטב בצד",                                                      price:159 },
     { id:"p2",  name:"פסטה עגבניות",               desc:"בתבנית אלומיניום לחימום",                                                                      price:159 },
     { id:"p3",  name:"פסטה רוזה",                  desc:"בתבנית אלומיניום לחימום",                                                                      price:159 },
     { id:"p4",  name:"תפוח אדמה מוקרם",            desc:"פרוסות תפוח אדמה ברוטב שמנת מוקרם",                                                            price:179 },
   ]},
-  { cat: "קינוחים 🍰", items: [
+  { cat: "קינוחים", items: [
     { id:"q1",  name:"טרטלטים מיני פאי (ביס)",     desc:"24 יח' | לימון מרנג / שוקולד ולוז / שוקולד / פקאן / תפוחים וקראמבל",                            price:199, choice:"בחירת טעמים (עד 2):" },
     { id:"q2",  name:"טארט קוטר 24",               desc:"לימון מרנג / שוקולד לבן ולוז / שוקולד קפה / פקאן",                                             price:210, choice:"בחירת טעם:" },
-    { id:"q3",  name:"קינוחי כוסות",               desc:"20 יח' | אוראו / ריבת חלב / בואנו / נוטלה / לוז / פיסטוק / חלבה",                               price:179, choice:"בחירת טעמים (עד 2):" },
+    { id:"q3",  name:"קינוחי כוסות",               desc:"20 יח' | אוראו / ריבת חלב / בואנו / נוטלה / לוז / פיסטוק / חלבה",                               price:179, choice:"בחירת טעמים (עד 2):", img:"q3.jpg" },
     { id:"q4",  name:"בראוניז פאדג'",              desc:"24 יח' | עשיר בשוקולד וחמאה | טופ אגוזי לוז מקורמלים",                                          price:189 },
-    { id:"q5",  name:"מגש עוגות בחושות",           desc:"כ-32 פרוסות | תפוזים / וניל / שיש / שוקולד / קפה",                                              price:129, choice:"בחירת סוגים (עד 2):" },
-    { id:"q6",  name:"מגש פירות העונה",            desc:"מגש פירות טריים של העונה",                                                                      price:199 },
-    { id:"q7",  name:"מגש עוגות שמרים",            desc:"שוקולד לוז / שקדים / קינמון וחמאה / גבינה | עד 3 סוגים",                                        price:169, choice:"בחירת סוגים (עד 3):" },
-    { id:"q8",  name:"עוגת גבינה אפויה קוטר 22",   desc:"עוגת גבינת שמנת קרמית אפויה | רוטב קרמל בצד",                                                   price:200 },
+    { id:"q5",  name:"מגש עוגות בחושות",           desc:"כ-32 פרוסות | תפוזים / וניל / שיש / שוקולד / קפה",                                              price:129, choice:"בחירת סוגים (עד 2):", img:"q5.jpg" },
+    { id:"q6",  name:"מגש פירות העונה",            desc:"מגש פירות טריים של העונה",                                                                      price:199, img:"q6.jpg" },
+    { id:"q7",  name:"מגש עוגות שמרים",            desc:"שוקולד לוז / שקדים / קינמון וחמאה / גבינה | עד 3 סוגים",                                        price:169, choice:"בחירת סוגים (עד 3):", img:"q7.jpg" },
+    { id:"q8",  name:"עוגת גבינה אפויה קוטר 22",   desc:"עוגת גבינת שמנת קרמית אפויה | רוטב קרמל בצד",                                                   price:200, img:"q8.jpg" },
   ]},
 ];
 
@@ -290,7 +324,7 @@ const state = {};
 // ── Build DOM ─────────────────────────────────────
 function buildMenu() {
   const container = document.getElementById('menu-container');
-  MENU.forEach((section, si) => {
+  MENU.forEach((section) => {
     const div = document.createElement('div');
     div.className = 'category';
 
@@ -315,8 +349,13 @@ function buildMenu() {
         ? `${item.price} ₪ <span style="font-size:10px;color:#aaa;">(${item.priceNote})</span>`
         : `${item.price} ₪`;
 
+      const imgHtml = item.img
+        ? `<img class="item-img" src="files/${item.img}" alt="${item.name}">`
+        : `<span class="item-img ph"></span>`;
+
       row.innerHTML = `
         <div class="item-top">
+          ${imgHtml}
           <div class="item-info">
             <div class="item-name">${item.name}</div>
             <div class="item-desc">${item.desc}</div>
@@ -399,7 +438,6 @@ function sendOrder() {
   const discount = hasDiscount ? Math.round(subtotal * 0.15) : 0;
   const total = subtotal - discount;
 
-  // בנה הודעה
   let msg = `*הזמנת קייטרינג חדשה - Shir's Boutique* 🌸\n\n`;
   msg += `*שם לקוח:* ${name}\n`;
   msg += `*טלפון:* ${phone}\n`;
